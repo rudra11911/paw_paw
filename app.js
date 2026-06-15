@@ -57,6 +57,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initTiltCards();
   initCustomCursor();
   initPuppy();
+  initStory();
 
   // WebGL only on capable (non-touch) devices
   if (window.matchMedia("(pointer: fine)").matches && typeof THREE !== "undefined") {
@@ -92,6 +93,103 @@ function buildCities() {
   const track = document.getElementById("marqueeTrack");
   const chips = CITIES.map((c) => `<span class="city-chip"><i data-lucide="${c.icon}"></i> ${c.label}</span>`).join("");
   track.innerHTML = chips + chips; // duplicate for seamless loop
+}
+
+/* =========================================================
+   WHY ZUBO — story timeline
+   The 3 steps from "How It Works":
+   01 Book your service → 02 Meet your Zubo Partner →
+   03 Greet your happy pet. Loops.
+   ========================================================= */
+function initStory() {
+  const stage = document.getElementById("zuboStory");
+  if (!stage || typeof gsap === "undefined") return;
+
+  const caps = [...stage.querySelectorAll(".story-caption")];
+  const steps = [...stage.querySelectorAll(".story-step")];
+  const far = stage.querySelector(".story-far");
+  const world = stage.querySelector(".story-world");
+  const actors = stage.querySelector(".story-actors");
+  const caretaker = stage.querySelector(".actor-caretaker");
+  const dog = stage.querySelector(".actor-dog");
+  const leash = stage.querySelector(".actor-leash");
+  const heart = stage.querySelector(".dog-heart");
+  const phone = stage.querySelector(".story-phone");
+  const motto = stage.querySelector(".story-motto");
+  const mottoCard = stage.querySelector(".motto-card");
+
+  // highlight the active step + its caption
+  const setStep = (i) => {
+    caps.forEach((c, n) => c.classList.toggle("on", n === i));
+    steps.forEach((s, n) => s.classList.toggle("on", n === i));
+  };
+  const walking = (on) => stage.classList.toggle("walking", on);
+
+  // Reduced motion: show the final, readable state with the motto.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setStep(2);
+    gsap.set(leash, { opacity: 1 });
+    gsap.set(caretaker, { x: 0, opacity: 1 });
+    gsap.set(motto, { opacity: 1 });
+    gsap.set(mottoCard, { y: 0, scale: 1, opacity: 1 });
+    return;
+  }
+
+  gsap.set(caretaker, { x: 260, opacity: 0 });
+  gsap.set(leash, { opacity: 0 });
+  gsap.set([far, world], { x: 0 });
+  gsap.set(actors, { scaleX: 1, transformOrigin: "50% 100%" });
+  gsap.set(heart, { scale: 0, opacity: 0, y: 0 });
+  setStep(0);
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4, paused: true });
+
+  // ===== STEP 01 — Book your service =====
+  tl.set(motto, { opacity: 0 })
+    .set(mottoCard, { y: 16, scale: 0.96, opacity: 0 })
+    .set(phone, { opacity: 0, scale: 0.9, y: 0 })
+    .call(() => { setStep(0); walking(false); })
+    .to(phone, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" })
+    .to(phone, { y: -8, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 })
+    .to(phone, { opacity: 0, scale: 0.92, duration: 0.45, ease: "power2.in" }, "+=0.3");
+
+  // ===== STEP 02 — Meet your Zubo Partner (arrive + GPS-tracked walk) =====
+  tl.call(() => setStep(1))
+    .to(caretaker, { x: 0, opacity: 1, duration: 1.3, ease: "power2.out" })
+    .to(dog, { y: -16, duration: 0.18, repeat: 3, yoyo: true, ease: "power1.out" }, "<0.4")
+    .to(leash, { opacity: 1, duration: 0.4 }, "-=0.3");
+
+  // walk out (world scrolls left)
+  tl.call(() => walking(true), null, "+=0.15")
+    .to(far, { x: -300, duration: 4.4, ease: "none" }, "walk")
+    .to(world, { x: -760, duration: 4.4, ease: "none" }, "walk");
+
+  // turn around and head home
+  tl.to(actors, { scaleX: -1, duration: 0.45, ease: "power1.inOut" })
+    .to(far, { x: 0, duration: 4.4, ease: "none" }, "back")
+    .to(world, { x: 0, duration: 4.4, ease: "none" }, "back")
+    .to(actors, { scaleX: 1, duration: 0.35, ease: "power1.inOut" });
+
+  // ===== STEP 03 — Greet your happy pet (home safe + Zubo motto) =====
+  tl.call(() => { setStep(2); walking(false); })
+    .fromTo(heart, { scale: 0, opacity: 0, y: 0 }, { scale: 1, opacity: 1, y: -16, duration: 0.6, ease: "back.out(2.2)" }, "-=0.1")
+    .to(heart, { y: -34, opacity: 0, duration: 0.9, ease: "power1.in" })
+    .to(motto, { opacity: 1, duration: 0.5 }, "-=0.5")
+    .to(mottoCard, { y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.6)" }, "<")
+    .to({}, { duration: 2.2 })
+    .to(motto, { opacity: 0, duration: 0.6 })
+    .to(mottoCard, { y: -10, opacity: 0, duration: 0.6 }, "<");
+
+  // play only while the section is on screen
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => (e.isIntersecting ? tl.play() : tl.pause())),
+      { threshold: 0.2 }
+    );
+    io.observe(stage);
+  } else {
+    tl.play();
+  }
 }
 
 function buildTestimonials() {
@@ -351,10 +449,34 @@ function initPuppy() {
   setPuppyState("idle");
   setTimeout(() => setPuppyLine("Woof! Let's explore! \u{1F43E}"), 600);
 
+  const MIN_POS = 4;          // % from left
+  const MAX_POS = 86;         // % from left
   let lastScroll = window.scrollY;
-  let pos = 8;                 // % from left
+  let pos = MIN_POS;          // current % from left
   let idleTimer;
   let lastPawTime = 0;
+
+  // upper bound (% from left) that keeps the whole dog on screen,
+  // accounting for its real width — never goes beyond the viewport
+  const maxPos = () => {
+    const vw = window.innerWidth;
+    const w = wrap.getBoundingClientRect().width || 0;
+    const edgeMargin = 8; // px gap from the right edge
+    const limit = ((vw - w - edgeMargin) / vw) * 100;
+    return Math.max(MIN_POS, Math.min(MAX_POS, limit));
+  };
+
+  // map the page scroll progress (0..1) to the puppy's horizontal position,
+  // so the dog moves in proportion to how much of the page has been explored
+  const progressToPos = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    return MIN_POS + progress * (maxPos() - MIN_POS);
+  };
+
+  // place the puppy at the right spot for the initial scroll position
+  pos = progressToPos();
+  wrap.style.left = pos + "%";
 
   const onScroll = () => {
     const cur = window.scrollY;
@@ -369,12 +491,11 @@ function initPuppy() {
     const dir = delta > 0 ? 1 : -1;
     wrap.classList.toggle("face-left", dir < 0);
 
-    // move along bottom, bounded
-    pos += dir * Math.min(speed * 0.08, 3);
-    pos = Math.max(4, Math.min(86, pos));
+    // position is tied to scroll progress, not scroll speed
+    pos = progressToPos();
     wrap.style.left = pos + "%";
 
-    // state
+    // state reflects how briskly you're scrolling (animation only, not distance)
     if (speed > 6) setPuppyState("running");
     else setPuppyState("walking");
 
@@ -391,6 +512,13 @@ function initPuppy() {
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // keep the dog within the viewport when the window is resized
+  window.addEventListener("resize", () => {
+    if (puppyJumping) return;
+    pos = progressToPos();
+    wrap.style.left = pos + "%";
+  }, { passive: true });
 }
 
 function setPuppyState(state) {
