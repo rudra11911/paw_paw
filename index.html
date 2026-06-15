@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Zubo Pets — trusted pet services in Bengaluru. Dog walking, grooming, training, vet care and companion services with Aadhaar-verified partners and live tracking." />
+  <title>Zubo Pets — Trusted Pet Services in Bengaluru &#128062;</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom paw cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><i data-lucide="paw-print"></i></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <a href="https://www.zubopets.com/" class="logo" aria-label="Zubo Pets home">
+      <img src="https://www.zubopets.com/logo/zubo-logo.svg" alt="Zubo Pets" class="logo-img" />
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services" data-nav>Services</a>
+      <a href="#how" data-nav>How it Works</a>
+      <a href="#cities" data-nav>Why Zubo</a>
+      <a href="#testimonials" data-nav>Reviews</a>
+      <a href="#pricing" data-nav>Pricing</a>
+    </nav>
+    <a href="https://www.zubopets.com/book-walking" class="btn btn-primary nav-cta">Book a Service</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" data-puppy-line="Woof! Welcome to Zubo Pets! &#128062;">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-gradient-fallback" aria-hidden="true"></div>
+
+    <!-- city silhouette -->
+    <svg class="city-silhouette" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,220 L0,120 L60,120 L60,80 L110,80 L110,120 L160,120 L160,40 L210,40 L210,120
+               L280,120 L280,90 L320,90 L320,20 L360,20 L360,90 L420,90 L420,120 L480,120 L480,60
+               L540,60 L540,120 L600,120 L600,30 L650,30 L650,120 L720,120 L720,70 L770,70 L770,10
+               L810,10 L810,70 L870,70 L870,120 L930,120 L930,50 L990,50 L990,120 L1060,120 L1060,90
+               L1110,90 L1110,25 L1150,25 L1150,90 L1220,90 L1220,120 L1290,120 L1290,60 L1340,60
+               L1340,120 L1400,120 L1400,80 L1440,80 L1440,220 Z" fill="#08191a"/>
+    </svg>
+
+    <div class="hero-content">
+      <span class="badge reveal">&#127775; 4.8&#9733; on Google · 21+ verified reviews</span>
+      <h1 class="hero-title reveal">Trusted Pet Services<br /><span class="grad-text">in Bengaluru.</span></h1>
+      <p class="hero-sub reveal">Walking · Grooming · Training · Vet Care · Companion. Every Zubo Partner is Aadhaar-verified, police-checked and trained — with live tracking and ₹5,000 cover for total peace of mind.</p>
+      <div class="hero-actions reveal">
+        <a href="https://www.zubopets.com/book-walking" class="btn btn-primary">Book a Service</a>
+        <a href="#pricing" class="btn btn-ghost" data-nav>See Pricing</a>
+      </div>
+      <div class="hero-trust reveal">
+        <span><i data-lucide="badge-check"></i> Aadhaar Verified</span><span><i data-lucide="shield-check"></i> ₹5,000 Cover</span><span><i data-lucide="map-pin"></i> Live Tracking</span>
+      </div>
+    </div>
+
+    <a href="#services" class="scroll-cue" data-nav aria-label="Scroll down">
+      <span class="mouse"><span class="wheel"></span></span>
+      <small>Scroll &amp; explore</small>
+    </a>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section services" id="services" data-puppy-line="Sniff sniff… so many services! &#129460;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services &amp; Pricing</span>
+      <h2>Trusted care for every need</h2>
+      <p>A range of services to help care for your pet. Hover a card to peek inside.</p>
+    </div>
+
+    <div class="cards-grid" id="servicesGrid">
+      <!-- cards injected by JS, with HTML fallback below -->
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section how" id="how" data-puppy-line="Easy peasy — just 3 steps! &#128021;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simple by design</span>
+      <h2>From booking to happy tails in 3 steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-icon"><i data-lucide="calendar-check"></i></div>
+        <div class="step-num">01</div>
+        <h3>Book your service</h3>
+        <p>Select your preferred day and time. We share your Zubo Partner's details before the service.</p>
+      </div>
+      <div class="step-line reveal" aria-hidden="true"></div>
+      <div class="step reveal">
+        <div class="step-icon"><i data-lucide="handshake"></i></div>
+        <div class="step-num">02</div>
+        <h3>Meet your Zubo Partner</h3>
+        <p>Greet your verified partner with your pet and get real-time updates via WhatsApp.</p>
+      </div>
+      <div class="step-line reveal" aria-hidden="true"></div>
+      <div class="step reveal">
+        <div class="step-icon"><i data-lucide="heart"></i></div>
+        <div class="step-num">03</div>
+        <h3>Greet your happy pet</h3>
+        <p>Safely greet your pet at the end of the service — then review your experience with us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section stats" id="stats" data-puppy-line="Look how many friends we've made! &#127881;">
+    <div class="stats-grid">
+      <div class="stat reveal"><span class="stat-num" data-target="48" data-decimal="true">0</span><span class="stat-label">Google Rating &#9733;</span></div>
+      <div class="stat reveal"><span class="stat-num" data-target="21" data-suffix="+">0</span><span class="stat-label">Verified Reviews</span></div>
+      <div class="stat reveal"><span class="stat-num" data-target="5000" data-prefix="₹">0</span><span class="stat-label">Accident Cover</span></div>
+      <div class="stat reveal"><span class="stat-num" data-target="100" data-suffix="%">0</span><span class="stat-label">Aadhaar Verified</span></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY ZUBO ============ -->
+  <section class="section cities" id="cities" data-puppy-line="This is why parents trust us! &#128737;&#65039;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why choose Zubo Pets</span>
+      <h2>Every service, safe and stress-free</h2>
+    </div>
+    <div class="marquee" id="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonials" id="testimonials" data-puppy-line="Pet parents really love us! &#129392;">
+    <div class="section-head reveal">
+      <span class="eyebrow">4.8&#9733; on Google · 21+ reviews</span>
+      <h2>What pet parents really say</h2>
+    </div>
+    <div class="carousel" id="carousel">
+      <button class="carousel-arrow prev" id="carouselPrev" aria-label="Previous review"><i data-lucide="chevron-left"></i></button>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <button class="carousel-arrow next" id="carouselNext" aria-label="Next review"><i data-lucide="chevron-right"></i></button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section pricing" id="pricing" data-puppy-line="Pick a plan and let's play! &#129460;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Popular packages</span>
+      <h2>Simple, transparent pricing</h2>
+      <p>Flexible walking packages with no surprises. First walk special — just ₹99!</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="cta" data-puppy-line="Let's go for a walk together! &#128054;">
+    <div class="cta-inner reveal">
+      <h2>Ready to give your pet the best care?</h2>
+      <p>Join pet parents across Bengaluru who trust Zubo Pets. Find the perfect Zubo Partner for your furry friend today.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/+918123168861" class="btn btn-dark"><i data-lucide="message-circle"></i> Text a Human</a>
+        <a href="tel:+918123168861" class="btn btn-dark"><i data-lucide="phone"></i> Call +91-8123168861</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="https://www.zubopets.com/" class="logo" aria-label="Zubo Pets home"><img src="https://www.zubopets.com/logo/zubo-logo.svg" alt="Zubo Pets" class="logo-img" /></a>
+        <p>Trusted Pet Services in Bengaluru.<br />Made with care for pets and pet parents.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/zubopets" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="https://www.linkedin.com/company/zubo-pets/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a href="https://wa.me/+918123168861" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a href="mailto:care@zubopets.com" aria-label="Email"><i data-lucide="mail"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="https://www.zubopets.com/book-walking">Walking</a>
+        <a href="https://www.zubopets.com/book-grooming">Grooming</a>
+        <a href="https://www.zubopets.com/book-training">Training</a>
+        <a href="https://www.zubopets.com/book-vet">Vet Care</a>
+        <a href="https://www.zubopets.com/book-companion">Companion</a>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#how" data-nav>How It Works</a>
+        <a href="https://www.zubopets.com/faq">FAQ</a>
+        <a href="https://www.zubopets.com/public-cancellation-policy">Cancellation Policy</a>
+        <a href="https://www.zubopets.com/privacypolicy">Privacy Policy</a>
+        <a href="https://www.zubopets.com/termsofuse">Terms of Use</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <a href="tel:+918123168861"><i data-lucide="phone"></i> +91-8123168861</a>
+        <a href="mailto:care@zubopets.com"><i data-lucide="mail"></i> care@zubopets.com</a>
+        <a href="#"><i data-lucide="clock"></i> 5 am – 10 pm, daily</a>
+        <a href="https://maps.app.goo.gl/2rVJm7qGm12jqk8o8"><i data-lucide="map-pin"></i> HSR Layout, Bengaluru</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zubo Pets. Operated by EndGate Technologies Pvt. Ltd.</span>
+      <span>Made with &#128155; for pets and pet parents.</span>
+    </div>
+  </footer>
+
+  <!-- ============ THE SCROLL PUPPY ============ -->
+  <div class="puppy-wrap" id="puppyWrap" aria-hidden="true">
+    <div class="speech-bubble" id="speechBubble">Woof! Let's explore! &#128062;</div>
+    <div class="puppy" id="puppy">
+      <svg viewBox="0 0 240 150" width="144" height="90" class="puppy-svg">
+        <defs>
+          <linearGradient id="furBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e7a86a"/>
+            <stop offset="1" stop-color="#d2934f"/>
+          </linearGradient>
+          <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c98a4c"/>
+            <stop offset="1" stop-color="#b3743a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ground shadow -->
+        <ellipse class="dog-shadow" cx="110" cy="138" rx="62" ry="8" fill="rgba(14,42,44,0.18)"/>
+
+        <!-- TAIL — fluffy, curved up -->
+        <g class="dog-tail" id="dogTail">
+          <path d="M48,72 C30,64 17,44 21,22 C31,32 35,48 43,57 C49,63 58,65 58,72 Z" fill="url(#furDark)"/>
+          <path d="M46,68 C34,60 26,46 27,31 C34,39 38,50 44,57 C48,61 53,64 52,68 Z" fill="#c98a4c" opacity="0.6"/>
+        </g>
+
+        <!-- BACK-TRAIL LEG (far) -->
+        <g class="leg leg-bt">
+          <g class="thigh">
+            <rect x="58" y="86" width="12" height="22" rx="6" fill="#a96a33"/>
+            <g class="shin">
+              <rect x="58" y="104" width="10" height="24" rx="5" fill="#a96a33"/>
+              <ellipse cx="63" cy="129" rx="8" ry="5" fill="#94592a"/>
+            </g>
+          </g>
+        </g>
+        <!-- FRONT-TRAIL LEG (far) -->
+        <g class="leg leg-ft">
+          <g class="thigh">
+            <rect x="138" y="86" width="12" height="24" rx="6" fill="#a96a33"/>
+            <g class="shin">
+              <rect x="139" y="106" width="10" height="24" rx="5" fill="#a96a33"/>
+              <ellipse cx="144" cy="131" rx="8" ry="5" fill="#94592a"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- BODY -->
+        <ellipse cx="108" cy="78" rx="62" ry="30" fill="url(#furBody)"/>
+        <ellipse cx="120" cy="86" rx="50" ry="22" fill="#edb87f"/>
+
+        <!-- BACK-LEAD LEG (near) -->
+        <g class="leg leg-bl">
+          <g class="thigh">
+            <rect x="68" y="88" width="13" height="22" rx="6" fill="url(#furDark)"/>
+            <g class="shin">
+              <rect x="69" y="106" width="11" height="26" rx="5" fill="url(#furDark)"/>
+              <ellipse cx="74" cy="133" rx="9" ry="5.5" fill="#9c6030"/>
+            </g>
+          </g>
+        </g>
+        <!-- FRONT-LEAD LEG (near) -->
+        <g class="leg leg-fl">
+          <g class="thigh">
+            <rect x="148" y="88" width="13" height="24" rx="6" fill="url(#furDark)"/>
+            <g class="shin">
+              <rect x="149" y="108" width="11" height="26" rx="5" fill="url(#furDark)"/>
+              <ellipse cx="154" cy="135" rx="9" ry="5.5" fill="#9c6030"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- NECK + HEAD -->
+        <g class="dog-head" id="dogHead">
+          <!-- neck -->
+          <path d="M150,72 q14,-26 44,-26 q22,0 24,22 q2,20 -18,26 q-26,8 -50,-4 Z" fill="url(#furBody)"/>
+          <!-- far ear (depth) -->
+          <path class="dog-ear-far" d="M198,40 C210,30 224,36 224,50 C224,60 214,62 206,56 C200,52 196,46 198,40 Z" fill="url(#furDark)" opacity="0.8"/>
+          <!-- head -->
+          <ellipse cx="190" cy="62" rx="27" ry="25" fill="url(#furBody)"/>
+          <!-- near floppy ear -->
+          <g class="dog-ear">
+            <path d="M188,42 C170,36 154,50 156,70 C158,82 170,82 176,72 C185,60 193,50 188,42 Z" fill="url(#furDark)"/>
+            <path d="M184,48 C172,44 162,56 164,70 C166,78 174,78 178,70 C184,60 188,52 184,48 Z" fill="#b3743a" opacity="0.55"/>
+          </g>
+          <!-- muzzle (soft, blended) -->
+          <path d="M205,58 q24,2 24,16 q0,12 -22,12 q-14,0 -14,-14 q1,-12 12,-14 Z" fill="#ecbe85"/>
+          <!-- nose -->
+          <ellipse cx="227" cy="66" rx="6.5" ry="5.5" fill="#2f2118"/>
+          <ellipse cx="224.5" cy="64" rx="2" ry="1.4" fill="#6b5246"/>
+          <!-- mouth -->
+          <path d="M214,80 q7,5 14,0" stroke="#7a5230" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- tongue -->
+          <path d="M219,82 q4,9 9,2 q1,-4 -3,-5 Z" fill="#ef7d89"/>
+          <!-- brow -->
+          <path d="M187,47 q8,-4 16,-1" stroke="#a96a33" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <!-- eye -->
+          <ellipse cx="195" cy="56" rx="5.2" ry="5.6" fill="#26190f"/>
+          <circle cx="197" cy="53.5" r="1.8" fill="#fff"/>
+          <circle cx="193.5" cy="58" r="0.9" fill="#fff" opacity="0.7"/>
+        </g>
+
+        <!-- COLLAR (Zubo teal) -->
+        <path class="dog-collar" d="M158,70 q12,16 30,17 l-3,11 q-18,-2 -31,-16 Z" fill="#12b5a6"/>
+        <circle class="dog-tag" cx="176" cy="92" r="5" fill="#f5b942" stroke="#0e978b" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="paw-trail" id="pawTrail" aria-hidden="true"></div>
+
+  <!-- ============ Libraries ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
